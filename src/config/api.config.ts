@@ -6,16 +6,16 @@ import axios, { AxiosRequestConfig } from "axios";
 // export const CHAT_PATH =
 //   import.meta.env.VITE_CHAT_PATH || "https://api-diaba.icode49solution.com/";
 // export const IMAGE_BASE_URL = "";
-// export const API_BASE_URL =
-//   import.meta.env.VITE_API_BASE_URL || "https://api.diaba.store/api/";
-// export const CHAT_PATH =
-//   import.meta.env.VITE_CHAT_PATH || "https://api.diaba.store/";
-// export const IMAGE_BASE_URL = "";
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://192.168.0.43:5566/api/";
+  import.meta.env.VITE_API_BASE_URL || "https://api.diaba.store/api/";
 export const CHAT_PATH =
-  import.meta.env.VITE_CHAT_PATH || "http://192.168.0.43:5566/";
+  import.meta.env.VITE_CHAT_PATH || "https://api.diaba.store/";
 export const IMAGE_BASE_URL = "";
+// export const API_BASE_URL =
+//   import.meta.env.VITE_API_BASE_URL || "http://192.168.0.43:5566/api/";
+// export const CHAT_PATH =
+//   import.meta.env.VITE_CHAT_PATH || "http://192.168.0.43:5566/";
+// export const IMAGE_BASE_URL = "";
 export const IMAGE = IMAGE_BASE_URL;
 
 export const apiClient = axios.create({
