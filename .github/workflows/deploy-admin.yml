@@ -2,11 +2,13 @@
 name: Diaba Admin AWS Deployment
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
+    inputs:
+      confirm_deployment:
+        description: "Confirm deployment to AWS testing server"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -18,37 +20,32 @@ concurrency:
 jobs:
   build-and-deploy:
     name: Build and Deploy Admin
+    if: ${{ inputs.confirm_deployment }}
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Get latest source code
-      - name: Checkout Repository
+      - name: Checkout Selected Branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
-      # 2. Setup Bun
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      # 3. Install dependencies
       - name: Install Dependencies
         run: bun install --frozen-lockfile
 
-      # 4. Build admin
       - name: Build Admin
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_APP_NAME: ${{ vars.VITE_APP_NAME }}
         run: bun run build
 
-      # 5. Verify generated dist folder
       - name: Verify Build
         run: |
-          if [ ! -f dist/index.html ]; then
-            echo "ERROR: dist/index.html not found"
-            exit 1
-          fi
-
-          echo "Admin build successful"
+          test -f dist/index.html || exit 1
           ls -lah dist/
 
-      # 6. Configure SSH
       - name: Configure SSH
         env:
           PRIVATE_KEY: ${{ secrets.AWS_PRIVATE_KEY }}
@@ -56,15 +53,12 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-
           printf '%s\n' "$PRIVATE_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      # 7. Check AWS connection and create directory
-      - name: Prepare AWS Deployment Directory
+      - name: Prepare Deployment Directory
         env:
           HOST: ${{ secrets.AWS_HOST }}
           USER: ${{ secrets.AWS_USERNAME }}
@@ -75,7 +69,6 @@ jobs:
             "$USER@$HOST" \
             "mkdir -p /home/ubuntu/testDiaba/adminGit/dist"
 
-      # 8. Upload build files
       - name: Deploy Admin to AWS
         env:
           HOST: ${{ secrets.AWS_HOST }}
@@ -86,10 +79,5 @@ jobs:
             dist/ \
             "$USER@$HOST:/home/ubuntu/testDiaba/adminGit/dist/"
 
-      # 9. Finish
       - name: Deployment Completed
-        run: |
-          echo "================================"
-          echo "Diaba Admin Deployment Successful"
-          echo "AWS Path: /home/ubuntu/testDiaba/adminGit/dist"
-          echo "================================"
+        run: echo "Diaba Admin deployment successful!"
