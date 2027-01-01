@@ -1,0 +1,95 @@
+
+name: Diaba Admin AWS Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diaba-admin-deployment
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy Admin
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Get latest source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Bun
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: bun install --frozen-lockfile
+
+      # 4. Build admin
+      - name: Build Admin
+        run: bun run build
+
+      # 5. Verify generated dist folder
+      - name: Verify Build
+        run: |
+          if [ ! -f dist/index.html ]; then
+            echo "ERROR: dist/index.html not found"
+            exit 1
+          fi
+
+          echo "Admin build successful"
+          ls -lah dist/
+
+      # 6. Configure SSH
+      - name: Configure SSH
+        env:
+          PRIVATE_KEY: ${{ secrets.AWS_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.AWS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # 7. Check AWS connection and create directory
+      - name: Prepare AWS Deployment Directory
+        env:
+          HOST: ${{ secrets.AWS_HOST }}
+          USER: ${{ secrets.AWS_USERNAME }}
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$USER@$HOST" \
+            "mkdir -p /home/ubuntu/testDiaba/adminGit/dist"
+
+      # 8. Upload build files
+      - name: Deploy Admin to AWS
+        env:
+          HOST: ${{ secrets.AWS_HOST }}
+          USER: ${{ secrets.AWS_USERNAME }}
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ \
+            "$USER@$HOST:/home/ubuntu/testDiaba/adminGit/dist/"
+
+      # 9. Finish
+      - name: Deployment Completed
+        run: |
+          echo "================================"
+          echo "Diaba Admin Deployment Successful"
+          echo "AWS Path: /home/ubuntu/testDiaba/adminGit/dist"
+          echo "================================"
