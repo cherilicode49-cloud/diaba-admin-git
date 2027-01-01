@@ -1,0 +1,467 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --orange: 25 95% 53%;
+    --orange-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --orange: 25 95% 53%;
+    --orange-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  input:focus,
+  input:focus-visible,
+  textarea:focus,
+  textarea:focus-visible,
+  select:focus,
+  select:focus-visible {
+    outline: none !important;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.react-tel-input .form-control.invalid-number {
+  border: 1px solid hsl(var(--input)) !important;
+  background-color: transparent !important;
+  border-left-color: hsl(var(--input)) !important
+}
+
+.react-tel-input .flag-dropdown.invalid-number {
+  border-color: hsl(var(--input)) !important
+}
+
+/* Add this to your global CSS */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Modern Custom Scrollbar (Global & Custom Classes)
+   ========================================================================== */
+
+/* Firefox standard scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+/* WebKit (Chrome, Edge, Safari, Brave) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Specific refined scrollbar for Sidebar and Admin main content */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #1E2B8F;
+}
+
+/* Jodit Editor Modern Overrides */
+.jodit-container {
+  border-radius: 1rem !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+  font-family: inherit !important;
+  overflow: hidden !important;
+}
+
+.jodit-toolbar__box {
+  background-color: #F8FAFC !important;
+  border-top-left-radius: 1rem !important;
+  border-top-right-radius: 1rem !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 6px 8px !important;
+}
+
+.jodit-toolbar-button__button {
+  border-radius: 0.5rem !important;
+  transition: all 0.15s ease !important;
+}
+
+.jodit-toolbar-button__button:hover {
+  background-color: #EDF2F7 !important;
+}
+
+.jodit-status-bar {
+  background-color: #F8FAFC !important;
+  border-bottom-left-radius: 1rem !important;
+  border-bottom-right-radius: 1rem !important;
+  border-top: 1px solid #E2E8F0 !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  padding: 6px 14px !important;
+}
+
+/* ==========================================================================
+   Jodit Content Typography & List Overrides (Counteracting Tailwind CSS Reset)
+   ========================================================================== */
+.jodit-wysiwyg,
+.jodit-wysiwyg_iframe {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #1e293b !important;
+  padding: 14px !important;
+}
+
+/* Bulleted Lists & Dots */
+.jodit-wysiwyg ul,
+.jodit-container ul {
+  display: block !important;
+  list-style-position: outside !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+  padding-left: 2rem !important;
+}
+
+/* Default when no specific list-style-type or type is applied */
+.jodit-wysiwyg ul:not([style*="square"]):not([style*="circle"]):not([type="square"]):not([type="circle"]),
+.jodit-container ul:not([style*="square"]):not([style*="circle"]):not([type="square"]):not([type="circle"]) {
+  list-style-type: disc !important;
+}
+
+/* Square List Style */
+.jodit-wysiwyg ul[style*="square"],
+.jodit-wysiwyg ul[style*="square"]>li,
+.jodit-wysiwyg li[style*="square"],
+.jodit-wysiwyg ul[type="square"],
+.jodit-wysiwyg ul[type="square"]>li,
+.jodit-wysiwyg li[type="square"],
+.jodit-container ul[style*="square"],
+.jodit-container ul[style*="square"]>li,
+.jodit-container li[style*="square"],
+.jodit-container ul[type="square"],
+.jodit-container ul[type="square"]>li,
+.jodit-container li[type="square"],
+.release-notes-content ul[style*="square"],
+.release-notes-content ul[style*="square"]>li,
+.release-notes-content li[style*="square"] {
+  list-style-type: square !important;
+}
+
+/* Circle List Style */
+.jodit-wysiwyg ul[style*="circle"],
+.jodit-wysiwyg ul[style*="circle"]>li,
+.jodit-wysiwyg li[style*="circle"],
+.jodit-wysiwyg ul[type="circle"],
+.jodit-wysiwyg ul[type="circle"]>li,
+.jodit-wysiwyg li[type="circle"],
+.jodit-container ul[style*="circle"],
+.jodit-container ul[style*="circle"]>li,
+.jodit-container li[style*="circle"],
+.jodit-container ul[type="circle"],
+.jodit-container ul[type="circle"]>li,
+.jodit-container li[type="circle"],
+.release-notes-content ul[style*="circle"],
+.release-notes-content ul[style*="circle"]>li,
+.release-notes-content li[style*="circle"] {
+  list-style-type: circle !important;
+}
+
+/* Release notes preview container styling */
+.release-notes-content ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.release-notes-content ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.release-notes-content li {
+  margin-bottom: 0.2rem;
+}
+
+/* Numbered Lists */
+.jodit-wysiwyg ol,
+.jodit-container ol {
+  display: block !important;
+  list-style-position: outside !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+  padding-left: 2rem !important;
+}
+
+.jodit-wysiwyg ol:not([style*="list-style-type"]):not([type]),
+.jodit-container ol:not([style*="list-style-type"]):not([type]) {
+  list-style-type: decimal !important;
+}
+
+.jodit-wysiwyg ol[style*="lower-alpha"],
+.jodit-wysiwyg ol[type="a"],
+.jodit-container ol[style*="lower-alpha"],
+.jodit-container ol[type="a"] {
+  list-style-type: lower-alpha !important;
+}
+
+.jodit-wysiwyg ol[style*="upper-alpha"],
+.jodit-wysiwyg ol[type="A"],
+.jodit-container ol[style*="upper-alpha"],
+.jodit-container ol[type="A"] {
+  list-style-type: upper-alpha !important;
+}
+
+.jodit-wysiwyg ol[style*="lower-roman"],
+.jodit-wysiwyg ol[type="i"],
+.jodit-container ol[style*="lower-roman"],
+.jodit-container ol[type="i"] {
+  list-style-type: lower-roman !important;
+}
+
+.jodit-wysiwyg ol[style*="upper-roman"],
+.jodit-wysiwyg ol[type="I"],
+.jodit-container ol[style*="upper-roman"],
+.jodit-container ol[type="I"] {
+  list-style-type: upper-roman !important;
+}
+
+/* List Items */
+.jodit-wysiwyg li,
+.jodit-container li {
+  display: list-item !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Headings in Jodit */
+.jodit-wysiwyg h1,
+.jodit-container h1 {
+  display: block !important;
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.5rem !important;
+  color: #0f172a !important;
+}
+
+.jodit-wysiwyg h2,
+.jodit-container h2 {
+  display: block !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin-top: 0.85rem !important;
+  margin-bottom: 0.4rem !important;
+  color: #0f172a !important;
+}
+
+.jodit-wysiwyg h3,
+.jodit-container h3 {
+  display: block !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.35rem !important;
+  color: #0f172a !important;
+}
+
+.jodit-wysiwyg h4,
+.jodit-container h4 {
+  display: block !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.25rem !important;
+  color: #1e293b !important;
+}
+
+.jodit-wysiwyg h5,
+.jodit-container h5 {
+  display: block !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.jodit-wysiwyg h6,
+.jodit-container h6 {
+  display: block !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.jodit-wysiwyg p,
+.jodit-container p {
+  display: block !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.jodit-wysiwyg b,
+.jodit-wysiwyg strong,
+.jodit-container b,
+.jodit-container strong {
+  font-weight: 700 !important;
+}
+
+.jodit-wysiwyg i,
+.jodit-wysiwyg em,
+.jodit-container i,
+.jodit-container em {
+  font-style: italic !important;
+}
+
+.jodit-wysiwyg u,
+.jodit-container u {
+  text-decoration: underline !important;
+}
+
+.jodit-wysiwyg s,
+.jodit-wysiwyg strike,
+.jodit-container s,
+.jodit-container strike {
+  text-decoration: line-through !important;
+}

@@ -1,0 +1,287 @@
+{
+  "stats": {
+    "total_revenue": {
+      "value": 14892400,
+      "currency": "XOF",
+      "growth": "+24.8%",
+      "yiwugo_share": 42,
+      "manual_share": 58
+    },
+    "total_products": {
+      "total": 5166,
+      "manual": 1840,
+      "bulk": 1126,
+      "yiwugo": 2200
+    },
+    "total_vendors": {
+      "total": 842,
+      "verified": 790,
+      "pending": 52,
+      "growth": "+12%"
+    },
+    "total_customers": {
+      "total": 12850,
+      "active_30d": 7420,
+      "growth": "+21.6%"
+    },
+    "total_orders": {
+      "total": 3840,
+      "completed": 2910,
+      "pending": 610,
+      "in_progress": 320
+    }
+  },
+  "productsChart": {
+    "24h": [
+      { "label": "00:00", "yiwugo": 18, "manual_bulk": 12 },
+      { "label": "04:00", "yiwugo": 24, "manual_bulk": 15 },
+      { "label": "08:00", "yiwugo": 42, "manual_bulk": 28 },
+      { "label": "12:00", "yiwugo": 65, "manual_bulk": 45 },
+      { "label": "16:00", "yiwugo": 58, "manual_bulk": 39 },
+      { "label": "20:00", "yiwugo": 35, "manual_bulk": 22 }
+    ],
+    "7d": [
+      { "label": "Mon", "yiwugo": 95, "manual_bulk": 62 },
+      { "label": "Tue", "yiwugo": 110, "manual_bulk": 74 },
+      { "label": "Wed", "yiwugo": 125, "manual_bulk": 88 },
+      { "label": "Thu", "yiwugo": 140, "manual_bulk": 95 },
+      { "label": "Fri", "yiwugo": 175, "manual_bulk": 118 },
+      { "label": "Sat", "yiwugo": 210, "manual_bulk": 142 },
+      { "label": "Sun", "yiwugo": 185, "manual_bulk": 126 }
+    ],
+    "month": [
+      { "label": "Week 1", "yiwugo": 480, "manual_bulk": 310 },
+      { "label": "Week 2", "yiwugo": 560, "manual_bulk": 390 },
+      { "label": "Week 3", "yiwugo": 620, "manual_bulk": 430 },
+      { "label": "Week 4", "yiwugo": 710, "manual_bulk": 495 }
+    ],
+    "year": [
+      { "label": "Jan", "yiwugo": 320, "manual_bulk": 210 },
+      { "label": "Feb", "yiwugo": 360, "manual_bulk": 240 },
+      { "label": "Mar", "yiwugo": 410, "manual_bulk": 280 },
+      { "label": "Apr", "yiwugo": 390, "manual_bulk": 265 },
+      { "label": "May", "yiwugo": 450, "manual_bulk": 310 },
+      { "label": "Jun", "yiwugo": 490, "manual_bulk": 340 },
+      { "label": "Jul", "yiwugo": 520, "manual_bulk": 365 },
+      { "label": "Aug", "yiwugo": 540, "manual_bulk": 380 },
+      { "label": "Sep", "yiwugo": 580, "manual_bulk": 410 },
+      { "label": "Oct", "yiwugo": 610, "manual_bulk": 430 },
+      { "label": "Nov", "yiwugo": 660, "manual_bulk": 460 },
+      { "label": "Dec", "yiwugo": 710, "manual_bulk": 495 }
+    ]
+  },
+  "ordersChart": {
+    "24h": [
+      { "label": "00:00", "orders": 22, "revenue": 420000 },
+      { "label": "04:00", "orders": 18, "revenue": 350000 },
+      { "label": "08:00", "orders": 54, "revenue": 980000 },
+      { "label": "12:00", "orders": 89, "revenue": 1650000 },
+      { "label": "16:00", "orders": 76, "revenue": 1420000 },
+      { "label": "20:00", "orders": 61, "revenue": 1120000 }
+    ],
+    "7d": [
+      { "label": "Mon", "orders": 240, "revenue": 1120000 },
+      { "label": "Tue", "orders": 285, "revenue": 1340000 },
+      { "label": "Wed", "orders": 310, "revenue": 1490000 },
+      { "label": "Thu", "orders": 345, "revenue": 1620000 },
+      { "label": "Fri", "orders": 410, "revenue": 1950000 },
+      { "label": "Sat", "orders": 465, "revenue": 2180000 },
+      { "label": "Sun", "orders": 390, "revenue": 1840000 }
+    ],
+    "month": [
+      { "label": "Week 1", "orders": 820, "revenue": 3250000 },
+      { "label": "Week 2", "orders": 940, "revenue": 3780000 },
+      { "label": "Week 3", "orders": 1020, "revenue": 4120000 },
+      { "label": "Week 4", "orders": 1060, "revenue": 4450000 }
+    ],
+    "year": [
+      { "label": "Jan", "orders": 210, "revenue": 840000 },
+      { "label": "Feb", "orders": 240, "revenue": 960000 },
+      { "label": "Mar", "orders": 275, "revenue": 1100000 },
+      { "label": "Apr", "orders": 260, "revenue": 1040000 },
+      { "label": "May", "orders": 310, "revenue": 1240000 },
+      { "label": "Jun", "orders": 335, "revenue": 1340000 },
+      { "label": "Jul", "orders": 360, "revenue": 1440000 },
+      { "label": "Aug", "orders": 380, "revenue": 1520000 },
+      { "label": "Sep", "orders": 395, "revenue": 1580000 },
+      { "label": "Oct", "orders": 420, "revenue": 1680000 },
+      { "label": "Nov", "orders": 450, "revenue": 1800000 },
+      { "label": "Dec", "orders": 490, "revenue": 1960000 }
+    ]
+  },
+  "customersChart": {
+    "24h": [
+      { "label": "00:00", "customers": 14 },
+      { "label": "04:00", "customers": 9 },
+      { "label": "08:00", "customers": 32 },
+      { "label": "12:00", "customers": 58 },
+      { "label": "16:00", "customers": 47 },
+      { "label": "20:00", "customers": 39 }
+    ],
+    "7d": [
+      { "label": "Mon", "customers": 48 },
+      { "label": "Tue", "customers": 56 },
+      { "label": "Wed", "customers": 64 },
+      { "label": "Thu", "customers": 72 },
+      { "label": "Fri", "customers": 89 },
+      { "label": "Sat", "customers": 96 },
+      { "label": "Sun", "customers": 81 }
+    ],
+    "month": [
+      { "label": "Week 1", "customers": 290 },
+      { "label": "Week 2", "customers": 345 },
+      { "label": "Week 3", "customers": 410 },
+      { "label": "Week 4", "customers": 465 }
+    ],
+    "year": [
+      { "label": "Jan", "customers": 620 },
+      { "label": "Feb", "customers": 690 },
+      { "label": "Mar", "customers": 780 },
+      { "label": "Apr", "customers": 810 },
+      { "label": "May", "customers": 890 },
+      { "label": "Jun", "customers": 950 },
+      { "label": "Jul", "customers": 1040 },
+      { "label": "Aug", "customers": 1120 },
+      { "label": "Sep", "customers": 1190 },
+      { "label": "Oct", "customers": 1280 },
+      { "label": "Nov", "customers": 1390 },
+      { "label": "Dec", "customers": 1510 }
+    ]
+  },
+  "vendorsChart": {
+    "24h": [
+      { "label": "00:00", "new_vendors": 1, "active_vendors": 38 },
+      { "label": "04:00", "new_vendors": 0, "active_vendors": 34 },
+      { "label": "08:00", "new_vendors": 3, "active_vendors": 52 },
+      { "label": "12:00", "new_vendors": 5, "active_vendors": 68 },
+      { "label": "16:00", "new_vendors": 4, "active_vendors": 64 },
+      { "label": "20:00", "new_vendors": 2, "active_vendors": 49 }
+    ],
+    "7d": [
+      { "label": "Mon", "new_vendors": 8, "active_vendors": 112 },
+      { "label": "Tue", "new_vendors": 11, "active_vendors": 128 },
+      { "label": "Wed", "new_vendors": 9, "active_vendors": 135 },
+      { "label": "Thu", "new_vendors": 14, "active_vendors": 148 },
+      { "label": "Fri", "new_vendors": 18, "active_vendors": 165 },
+      { "label": "Sat", "new_vendors": 21, "active_vendors": 179 },
+      { "label": "Sun", "new_vendors": 15, "active_vendors": 154 }
+    ],
+    "month": [
+      { "label": "Week 1", "new_vendors": 32, "active_vendors": 410 },
+      { "label": "Week 2", "new_vendors": 41, "active_vendors": 465 },
+      { "label": "Week 3", "new_vendors": 38, "active_vendors": 512 },
+      { "label": "Week 4", "new_vendors": 49, "active_vendors": 560 }
+    ],
+    "year": [
+      { "label": "Jan", "new_vendors": 28, "active_vendors": 420 },
+      { "label": "Feb", "new_vendors": 34, "active_vendors": 450 },
+      { "label": "Mar", "new_vendors": 42, "active_vendors": 490 },
+      { "label": "Apr", "new_vendors": 39, "active_vendors": 525 },
+      { "label": "May", "new_vendors": 48, "active_vendors": 565 },
+      { "label": "Jun", "new_vendors": 55, "active_vendors": 610 },
+      { "label": "Jul", "new_vendors": 61, "active_vendors": 650 },
+      { "label": "Aug", "new_vendors": 58, "active_vendors": 690 },
+      { "label": "Sep", "new_vendors": 66, "active_vendors": 730 },
+      { "label": "Oct", "new_vendors": 72, "active_vendors": 775 },
+      { "label": "Nov", "new_vendors": 79, "active_vendors": 810 },
+      { "label": "Dec", "new_vendors": 85, "active_vendors": 842 }
+    ]
+  },
+  "topVendors": [
+    {
+      "rank": 1,
+      "name": "Cindy Wonyo Machine Broderie",
+      "location": "Yiwu, China",
+      "products": 142,
+      "orders": 1042,
+      "revenue": 5931460,
+      "share": 39.8
+    },
+    {
+      "rank": 2,
+      "name": "MBAYE BABACAR MBOW PDG",
+      "location": "Dakar, Senegal",
+      "products": 98,
+      "orders": 785,
+      "revenue": 3412500,
+      "share": 22.9
+    },
+    {
+      "rank": 3,
+      "name": "Yiwu Shengwei Crafts",
+      "location": "Yiwu, China",
+      "products": 310,
+      "orders": 690,
+      "revenue": 2780000,
+      "share": 18.7
+    },
+    {
+      "rank": 4,
+      "name": "Icode49 Industrial",
+      "location": "Ahmedabad, India",
+      "products": 64,
+      "orders": 490,
+      "revenue": 1540000,
+      "share": 10.3
+    },
+    {
+      "rank": 5,
+      "name": "Tongjila Toys",
+      "location": "Yiwu, China",
+      "products": 185,
+      "orders": 284,
+      "revenue": 1228440,
+      "share": 8.3
+    },
+    {
+      "rank": 6,
+      "name": "Yiwu Baoquan Toys",
+      "location": "Yiwu, China",
+      "products": 128,
+      "orders": 215,
+      "revenue": 945000,
+      "share": 6.3
+    },
+    {
+      "rank": 7,
+      "name": "Green Comfort Artificial Turf",
+      "location": "Yiwu, China",
+      "products": 74,
+      "orders": 168,
+      "revenue": 780000,
+      "share": 5.2
+    }
+  ],
+  "salesRatio": [
+    { "name": "YiwuGo Products", "value": 42, "amount": 6254808, "orders": 1612, "color": "#f97316" },
+    { "name": "Manual + Bulk Products", "value": 58, "amount": 8637592, "orders": 2228, "color": "#1e2b8f" }
+  ],
+  "orderStatusBreakdown": [
+    { "label": "Completed", "count": 2150, "percentage": 56, "color": "#10b981" },
+    { "label": "In Progress", "count": 690, "percentage": 18, "color": "#3b82f6" },
+    { "label": "Confirmed", "count": 460, "percentage": 12, "color": "#6366f1" },
+    { "label": "Pending", "count": 385, "percentage": 10, "color": "#f59e0b" },
+    { "label": "Failed", "count": 155, "percentage": 4, "color": "#ef4444" }
+  ],
+  "topCategories": [
+    { "name": "Machine a Coudre", "orders": 1240, "revenue": 4340000, "share": 32, "color": "#ef4444" },
+    { "name": "Vêtements & Accessoires Femme", "orders": 960, "revenue": 3840000, "share": 28, "color": "#10b981" },
+    { "name": "Matériels Électronique", "orders": 680, "revenue": 2720000, "share": 20, "color": "#f59e0b" },
+    { "name": "Jouets Enfants", "orders": 420, "revenue": 1596000, "share": 12, "color": "#6366f1" },
+    { "name": "Électroménagers", "orders": 290, "revenue": 1044000, "share": 8, "color": "#ec4899" }
+  ],
+  "lastOrders": [
+    { "order_id": "#ORD-8941", "customer": "Nijal Gandhi", "amount": 142000, "currency": "XOF", "status": "Completed", "time": "11 mins ago" },
+    { "order_id": "#ORD-8940", "customer": "Aissatou Ba", "amount": 58000, "currency": "XOF", "status": "Pending", "time": "16 mins ago" },
+    { "order_id": "#ORD-8939", "customer": "Mamadou Diallo", "amount": 215000, "currency": "XOF", "status": "In Progress", "time": "34 mins ago" },
+    { "order_id": "#ORD-8938", "customer": "Fatou Ndiaye", "amount": 89500, "currency": "XOF", "status": "Completed", "time": "1 hr ago" },
+    { "order_id": "#ORD-8937", "customer": "Ousmane Sow", "amount": 164000, "currency": "XOF", "status": "Completed", "time": "2 hrs ago" }
+  ],
+  "lastChatIssues": [
+    { "id": 1, "customer": "Nijal Gandhi", "issue": "Order #ORD-8941 shipping delay", "agent": "Henil Shah", "status": "Open" },
+    { "id": 2, "customer": "Aissatou Ba", "issue": "Payment confirmation on Wave", "agent": "Unassigned", "status": "Open" },
+    { "id": 3, "customer": "Mamadou Diallo", "issue": "Product MOQ inquiry", "agent": "Marie Faye", "status": "Closed" },
+    { "id": 4, "customer": "Fatou Ndiaye", "issue": "Container tracking update", "agent": "Henil Shah", "status": "Open" },
+    { "id": 5, "customer": "Ousmane Sow", "issue": "Invoice download issue", "agent": "Marie Faye", "status": "Closed" }
+  ]
+}
